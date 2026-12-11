@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Брендбук</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #f4f4f4;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Шапка */
+        .hero {
+            height: 80vh;
+            width: 100%;
+            background: url('images/брендбук\ обложка.png') no-repeat center center/cover;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .menu-btn {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            z-index: 10;
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+            padding: 10px 20px;
+            font-size: 14px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .menu-btn:hover {
+            background: white;
+            color: black;
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 30px;
+            left: 40px;
+            z-index: 10;
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: white;
+            color: black;
+        }
+
+        .hero h1 {
+            position: relative;
+            z-index: 10;
+            color: white;
+            font-family: 'Caveat', cursive;
+            font-size: 5rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+        }
+
+        /* Блок "Немного о бренде" */
+        .about-brand {
+            max-width: 95%;
+            margin: 80px auto 60px;
+            display: flex;
+            gap: 50px;
+            align-items: flex-start;
+        }
+
+        .about-brand .brand-photo {
+            flex: 0 0 42%;
+        }
+
+        .about-brand .brand-photo img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+        }
+
+        .about-brand .brand-text {
+            flex: 1;
+            padding-top: 10px;
+        }
+
+        .about-brand .brand-text h2 {
+            font-family: 'Caveat', cursive;
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 25px;
+            line-height: 1;
+        }
+
+        .about-brand .brand-text p {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        /* Галерея */
+        .gallery {
+            max-width: 95%;
+            margin: 40px auto 80px;
+            display: flex;
+            flex-direction: column;
+            gap: 50px;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.005);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        /* Блок с кнопкой-ссылкой */
+        .brandbook-link {
+            max-width: 95%;
+            margin: 0 auto 100px;
+            padding: 60px 40px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+
+        .brandbook-link p {
+            font-size: 1.15rem;
+            color: #555;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .brandbook-link .link-btn {
+            display: inline-block;
+            padding: 18px 50px;
+            background: #1a1a1a;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .brandbook-link .link-btn:hover {
+            background: #4fc3f7;
+            color: #1a1a1a;
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(79, 195, 247, 0.4);
+        }
+
+        /* Футер */
+        .footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .footer h2 {
+            font-family: 'Caveat', cursive;
+            font-size: 3.5rem;
+            margin-bottom: 40px;
+            letter-spacing: 2px;
+        }
+
+        .contacts {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .contact-item .label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #888;
+        }
+
+        .contact-item a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: 0.3s;
+        }
+
+        .contact-item a:hover {
+            color: #4fc3f7;
+        }
+
+        @media (max-width: 900px) {
+            .about-brand {
+                flex-direction: column;
+                gap: 30px;
+                max-width: 92%;
+            }
+            .about-brand .brand-photo {
+                flex: 1 1 auto;
+                width: 100%;
+            }
+            .about-brand .brand-text h2 { font-size: 2.5rem; }
+            .gallery { max-width: 92%; }
+            .brandbook-link { max-width: 92%; padding: 40px 25px; }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3rem; }
+            .gallery { gap: 25px; }
+            .contacts { flex-direction: column; gap: 30px; }
+            .brandbook-link .link-btn {
+                padding: 15px 35px;
+                font-size: 0.95rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <a href="index.html" class="back-btn">← Назад</a>
+        <a href="#contacts" class="menu-btn">Контакты</a>
+        <h1>Брендбук</h1>
+    </header>
+
+    <!-- Блок "Немного о бренде" -->
+    <section class="about-brand">
+        <div class="brand-photo">
+            <!-- Замените на свою вертикальную фотографию -->
+            <img src="images/брендбук фон.png" alt="О бренде">
+        </div>
+        <div class="brand-text">
+            <h2>Немного о бренде</h2>
+            <p> Это моя дипломная работа - Брендбук для туристического бренда города Хабаровск. Город был основан в 1858 году как военный пост Хабаровка и назван 
+в честь землепроходца Ерофея Хабарова. Сегодня Хабаровск — крупнейший административный, экономический и культурный центр Дальнего Востока, расположенный на берегах великой реки Амур.</p>
+            <p>Концепция бренда основана на уникальном географическом расположении города на берегах Амура, его богатом историческом наследии 
+(дух первопроходцев), а также роли ключевого административного 
+и делового центра Дальнего Востока.</p>
+<p>Чертами характера бренда являются спокойствие, уверенность, надёжность, простота и открытость. Город не суетится, не кричит, но знает себе цену 
+и рад гостям.</p>
+        </div>
+    </section>
+
+    <!-- Галерея -->
+    <div class="gallery">
+        <img src="images/брендбук фон 3.png" alt="Работа 1">
+    </div>
+
+    <!-- Блок с кнопкой-ссылкой на брендбук -->
+    <div class="brandbook-link">
+        <p>Более подробно вы можете ознакомиться с брендбуком по кнопке ниже</p>
+        <a href="https://disk.yandex.ru/d/RbqSMQ1OCKuZFg" target="_blank" class="link-btn">Перейти к брендбуку</a>
+    </div>
+
+    <footer class="footer" id="contacts">
+        <h2>Контакты</h2>
+        <div class="contacts">
+            <div class="contact-item">
+                <span class="label">Telegram</span>
+                <a href="https://t.me/vlrahaha" target="_blank">@vlrahaha</a>
+            </div>
+            <div class="contact-item">
+                <span class="label">Почта</span>
+                <a href="mailto:lera.golubowa@gmail.com">lera.golubowa@gmail.com</a>
+            </div>
+            <div class="contact-item">
+                <span class="label">Телефон</span>
+                <a href="tel:+79141956490">+7 914 195-64-90</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

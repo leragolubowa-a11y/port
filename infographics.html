@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Инфографика</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #f4f4f4;
+        }
+
+        .hero {
+            height: 80vh;
+            width: 100%;
+            background: url('images/info.png') no-repeat center center/cover;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .menu-btn {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            z-index: 10;
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .menu-btn:hover {
+            background: white;
+            color: black;
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 30px;
+            left: 40px;
+            z-index: 10;
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: white;
+            color: black;
+        }
+
+        .hero h1 {
+            position: relative;
+            z-index: 10;
+            color: white;
+            font-size: 4rem;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .work-block {
+            margin-bottom: 100px;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .block-header {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 40px;
+            align-items: center;
+        }
+
+        .block-header img {
+            width: 50%;
+            border-radius: 15px;
+            object-fit: cover;
+        }
+
+        .block-text {
+            width: 50%;
+        }
+
+        .block-text h2 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            color: #333;
+        }
+
+        .block-text p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #666;
+        }
+
+        .cards-row {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .card {
+    flex: 1;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: 0.3s;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    background: #f0f0f0;   /* фон на случай прозрачности */
+}
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card img {
+    width: 100%;
+    height: auto;          /* высота по пропорциям картинки */
+    display: block;
+    object-fit: contain;   /* ничего не обрезается */
+}
+
+        /* Футер */
+        .footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .footer h2 {
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .contacts {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .contact-item .label {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #888;
+        }
+
+        .contact-item a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.3rem;
+            transition: 0.3s;
+        }
+
+        .contact-item a:hover {
+            color: #4fc3f7;
+        }
+
+        @media (max-width: 900px) {
+            .block-header {
+                flex-direction: column;
+            }
+            .block-header img, .block-text {
+                width: 100%;
+            }
+            .cards-row {
+                flex-wrap: wrap;
+            }
+            .card {
+                flex: 1 1 45%;
+            }
+            .contacts { flex-direction: column; gap: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <a href="index.html" class="back-btn">← Назад</a>
+        <a href="#contacts" class="menu-btn">Контакты</a>
+        <h1>Инфографика</h1>
+    </header>
+
+    <div class="container">
+        <!-- Блок 1 -->
+        <div class="work-block">
+            <div class="block-header">
+                <img src="images/info_obl.png">
+                <div class="block-text">
+                    <h2>Успокаивающая сыворотка</h2>
+                    <p>Работа была выполнена для личного портфолио. Были использованы такие программы как Figma, Adobe Photoshop и нейросеть Nanobanana.</p>
+                </div>
+            </div>
+            <div class="cards-row">
+                <div class="card"><img src="images/сыворотка 1.png" alt="Товар 1"></div>
+                <div class="card"><img src="images/сыворотка 2.png" alt="Товар 2"></div>
+                <div class="card"><img src="images/сыворотка 3.png" alt="Товар 3"></div>
+                <div class="card"><img src="images/сыворотка 4.png" alt="Товар 4"></div>
+            </div>
+        </div>
+
+        <!-- Блок 2 -->
+        <div class="work-block">
+            <div class="block-header">
+                <img src="images/кружка_фон.png" alt="Обложка 2">
+                <div class="block-text">
+                    <h2>Кружка из фарора</h2>
+                    <p>Работа была выполнена для личного портфолио. Были использованы такие программы как Figma, Adobe Photoshop и нейросеть Nanobanana.</p>
+                </div>
+            </div>
+            <div class="cards-row">
+                <div class="card"><img src="images/кружка 1.png" alt="Товар 1"></div>
+                <div class="card"><img src="images/кружка 2.png" alt="Товар 2"></div>
+                <div class="card"><img src="images/кружка 3.png" alt="Товар 3"></div>
+            </div>
+        </div>
+
+        <!-- Блок 3 -->
+        <div class="work-block">
+            <div class="block-header">
+                <img src="images/ваза фон.png" alt="Обложка 3">
+                <div class="block-text">
+                    <h2>Ваза стеклянная</h2>
+                    <p>Работа была выполнена для личного портфолио. Были использованы такие программы как Figma, Adobe Photoshop и нейросеть Nanobanana.</p>
+                </div>
+            </div>
+            <div class="cards-row">
+                <div class="card"><img src="images/ваза 1.png" alt="Товар 1"></div>
+                <div class="card"><img src="images/ваза 2.png" alt="Товар 2"></div>
+                <div class="card"><img src="images/ваза 3.png" alt="Товар 3"></div>
+                <div class="card"><img src="images/ваза 4.png" alt="Товар 4"></div>
+            </div>
+        </div>
+
+        <!-- Блок 4 -->
+        <div class="work-block">
+            <div class="block-header">
+                <img src="images/кепка фон.png" alt="Обложка 4">
+                <div class="block-text">
+                    <h2>Кепка 4</h2>
+                    <p>Работа была выполнена для личного портфолио. Были использованы такая программа как Figma и нейросеть Nanobanana.</p>
+                </div>
+            </div>
+            <div class="cards-row">
+                <div class="card"><img src="images/кепка 1.png" alt="Товар 1"></div>
+                <div class="card"><img src="images/кепка 2.png" alt="Товар 2"></div>
+                <div class="card"><img src="images/кепка 3.png" alt="Товар 3"></div>
+            </div>
+        </div>
+
+        <!-- Блок 5 -->
+        <div class="work-block">
+            <div class="block-header">
+                <img src="images/пылесос фон.png" alt="Обложка 5">
+                <div class="block-text">
+                    <h2>Пылесос беспроводной</h2>
+                    <p>Работа была выполнена для личного портфолио. Были использованы такие программы как Figma, Adobe Photoshop и нейросеть Nanobanana.</p>
+                </div>
+            </div>
+            <div class="cards-row">
+                <div class="card"><img src="images/пылесос 1.png" alt="Товар 1"></div>
+                <div class="card"><img src="images/пылесос 2.png" alt="Товар 2"></div>
+                <div class="card"><img src="images/пылесос 3.png" alt="Товар 3"></div>
+                <div class="card"><img src="images/пылесос 4.png" alt="Товар 4"></div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer" id="contacts">
+        <h2>Контакты</h2>
+        <div class="contacts">
+            <div class="contact-item">
+                <span class="label">Telegram</span>
+                <a href="https://t.me/vlrahaha" target="_blank">@vlrahaha</a>
+            </div>
+            <div class="contact-item">
+                <span class="label">Почта</span>
+                <a href="mailto:lera.golubowa@gmail.com">lera.golubowa@gmail.com</a>
+            </div>
+            <div class="contact-item">
+                <span class="label">Телефон</span>
+                <a href="tel:+79141956490">+7 914 195-64-90</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
